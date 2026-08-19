@@ -10,25 +10,16 @@ const bodyParser = require('body-parser');
 const app = express();
 
 
-// const sslServer = https.createServer(
-//   {
-//     key:fs.readFileSync(path.join(__dirname,'cert','key.pem')),
-//     cert:fs.readFileSync(path.join(__dirname,'cert','cert.pem')),
-//   },
-//   app
-// )
 
-app.use(cors());
+app.use(cors({
+  origin: 'https://thph.detudomhospital.org',
+  methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
+  credentials: true
+}));
 app.use(bodyParser.urlencoded({ extended: false })); // parse application/x-www-form-urlencoded
 app.use(bodyParser.json()); // parse application/json
-// app.use(sqlinjection);  // add sql-injection middleware here
 
-// app.use(session({
-//   secret: 'keyboard secret key',
-//   resave: false,
-//   saveUninitialized: true,
-//   cookie: { /*secure: true*/ }
-// }));
 
 // สร้าง Custom function
 app.use(require('./configs/middleware'));
