@@ -9,14 +9,17 @@ const bodyParser = require('body-parser');
 // const session = require('express-session');
 const app = express();
 
-
-
-app.use(cors({
+const corsOptions = {
   origin: 'https://thph.detudomhospital.org',
   methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
   credentials: true
-}));
+}
+
+app.use(cors(corsOptions));
+// Pre-flight routing for OPTIONS requests
+app.options('*', cors(corsOptions)); 
+
 app.use(bodyParser.urlencoded({ extended: false })); // parse application/x-www-form-urlencoded
 app.use(bodyParser.json()); // parse application/json
 
@@ -27,9 +30,9 @@ app.use(require('./configs/middleware'));
 // เรียกใช้งาน Routes
 app.use('/api', require('./routes'));
 
-app.get('*',(req, res) => {
-    res.send(`<h1>Server is start on PORT ${PORT} </h1>`)
-})
+// app.get('*',(req, res) => {
+//     res.send(`<h1>Server is start on PORT ${PORT} </h1>`)
+// })
 
 const PORT = process.env.PORT;
 // sslServer.listen(PORT, ()=>{console.log(`Server is start On PORT ${PORT}`)});
