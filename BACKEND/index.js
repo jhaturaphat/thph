@@ -12,7 +12,7 @@ const app = express();
 
 
 app.use(cors({
-  origin: '*',
+  origin: 'https://thph.detudomhospital.org',
   methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
   credentials: true
