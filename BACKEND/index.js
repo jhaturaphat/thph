@@ -10,7 +10,7 @@ const bodyParser = require('body-parser');
 const app = express();
 
 const corsOptions = {
-  origin: 'https://thph.detudomhospital.org',
+  origin: ['https://thph.detudomhospital.org','http://localhost:4200'],
   methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
   credentials: true
@@ -18,11 +18,10 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 // Pre-flight routing for OPTIONS requests
-app.options('*', cors(corsOptions)); 
+// app.options('*', cors(corsOptions)); 
 
 app.use(bodyParser.urlencoded({ extended: false })); // parse application/x-www-form-urlencoded
 app.use(bodyParser.json()); // parse application/json
-
 
 // สร้าง Custom function
 app.use(require('./configs/middleware'));
