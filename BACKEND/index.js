@@ -10,7 +10,7 @@ const bodyParser = require('body-parser');
 const app = express();
 
 const corsOptions = {
-  origin: 'https://thph.detudomhospital.org',
+  origin: ['https://thph.detudomhospital.org','http://127.0.0.1'],
   methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
   credentials: true
