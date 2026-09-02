@@ -8,9 +8,9 @@ route.get('/logs', (authorize(role)),
     (req, res)=> {
         logDB.query('SELECT NOW()',(error, result)=>{
             if(error){
-                return res(error);
+                return res.json(error);
             }
-            return res(result);
+            return res.json(result);
         });
     }
 );
