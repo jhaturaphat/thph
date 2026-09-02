@@ -9,12 +9,16 @@ const bodyParser = require('body-parser');
 // const session = require('express-session');
 const app = express();
 
+const isProduction = process.env.MODE === 'production';
 const corsOptions = {
-  origin: 'https://thph.detudomhospital.org',
+  origin: isProduction ? process.env.FRONTEND_URL : 'http://localhost:4401',
   methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
   credentials: true
 }
+
+console.log(corsOptions);
+
 
 app.use(cors(corsOptions));
 // Pre-flight routing for OPTIONS requests
