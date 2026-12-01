@@ -4,6 +4,7 @@
 <br>
 Mobile menu nodejs version 16
 </br>
+sudo docker compose down && sudo docker compose up -d --build backend
 </br>
 #ติดตั้ง Angular CLI เวอร์ชัน 13 แบบ global
 </br>
